@@ -5,6 +5,9 @@ description = "Sistemas simulados, diretório e verificador da empresa Nimbus"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
+    "google-adk==2.16.1",
+    "aiosqlite",
+    "python-dotenv",
     "uvicorn",
     "mcp>=1.20,<2",
     "pydantic",
@@ -17,6 +20,7 @@ dev = [
 ]
 
 [project.scripts]
+nimbus-api = "esteira.api:main"
 nimbus-sistemas = "nimbus.sistemas:main"
 nimbus-diretorio = "nimbus.diretorio_mcp:main"
 nimbus-verificar = "nimbus.verificar:main"
@@ -27,6 +31,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["nimbus", "esteira"]
 
 [tool.pytest.ini_options]
 testpaths = ["testes"]
